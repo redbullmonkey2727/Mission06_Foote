@@ -1,0 +1,78 @@
+@model Mission06_Foote.Models.Movie
+@{
+    ViewData["Title"] = "Add Movie";
+}
+
+<section class="hero">
+    <h1>Add a Movie</h1>
+    <p class="hero-subtitle">Submit a new film for Joel's collection.</p>
+</section>
+
+<section class="content">
+    <form asp-action="Add" method="post" class="movie-form">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="error-summary"></div>
+
+        <div class="form-row">
+            <label asp-for="CategoryId"></label>
+            <select asp-for="CategoryId" asp-items="ViewBag.Categories">
+                <option value="">-- Select a category --</option>
+            </select>
+            <span asp-validation-for="CategoryId" class="field-error"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="Title"></label>
+            <input asp-for="Title" />
+            <span asp-validation-for="Title" class="field-error"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="Year"></label>
+            <input asp-for="Year" placeholder="e.g. 2010 or 2001-2002" />
+            <span asp-validation-for="Year" class="field-error"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="Director"></label>
+            <input asp-for="Director" />
+            <span asp-validation-for="Director" class="field-error"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="RatingId"></label>
+            <select asp-for="RatingId" asp-items="ViewBag.Ratings">
+                <option value="">-- Select a rating --</option>
+            </select>
+            <span asp-validation-for="RatingId" class="field-error"></span>
+        </div>
+
+        <fieldset class="form-row">
+            <legend>Edited</legend>
+            <label class="radio-label">
+                <input type="radio" asp-for="Edited" value="true" /> Yes
+            </label>
+            <label class="radio-label">
+                <input type="radio" asp-for="Edited" value="false" checked /> No
+            </label>
+        </fieldset>
+
+        <div class="form-row">
+            <label asp-for="LentTo"></label>
+            <input asp-for="LentTo" />
+            <span asp-validation-for="LentTo" class="field-error"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="Notes"></label>
+            <input asp-for="Notes" maxlength="25" />
+            <small class="hint">Max 25 characters.</small>
+            <span asp-validation-for="Notes" class="field-error"></span>
+        </div>
+
+        <div class="form-row form-actions">
+            <button type="submit" class="btn-primary">Add to Collection</button>
+            <a asp-controller="Home" asp-action="Index" class="btn-secondary">Cancel</a>
+        </div>
+    </form>
+</section>

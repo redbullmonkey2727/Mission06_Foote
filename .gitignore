@@ -1,0 +1,22 @@
+# Build output
+bin/
+obj/
+
+# Rider
+.idea/
+*.sln.iml
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# SQLite DB (will be generated on first run)
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+
+# OS
+.DS_Store
+Thumbs.db

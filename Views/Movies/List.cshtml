@@ -1,0 +1,50 @@
+@model IEnumerable<Mission06_Foote.Models.Movie>
+@{
+    ViewData["Title"] = "Movie List";
+}
+
+<section class="hero">
+    <h1>The Collection</h1>
+    <p class="hero-subtitle">Every film Joel has deemed worthy.</p>
+</section>
+
+<section class="content">
+    @if (!Model.Any())
+    {
+        <p>No movies in the collection yet. <a asp-controller="Movies" asp-action="Add">Add one</a>!</p>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table class="movie-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Year</th>
+                        <th>Director</th>
+                        <th>Category</th>
+                        <th>Rating</th>
+                        <th>Edited</th>
+                        <th>Lent To</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var movie in Model)
+                    {
+                        <tr>
+                            <td>@movie.Title</td>
+                            <td>@movie.Year</td>
+                            <td>@movie.Director</td>
+                            <td>@movie.Category?.CategoryName</td>
+                            <td>@movie.Rating?.RatingName</td>
+                            <td>@(movie.Edited ? "Yes" : "No")</td>
+                            <td>@(string.IsNullOrWhiteSpace(movie.LentTo) ? "—" : movie.LentTo)</td>
+                            <td>@(string.IsNullOrWhiteSpace(movie.Notes) ? "—" : movie.Notes)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

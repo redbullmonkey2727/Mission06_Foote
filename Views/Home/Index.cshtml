@@ -1,0 +1,30 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero">
+    <h1>The Joel Hilton Film Collection</h1>
+    <p class="hero-subtitle">Cinema, curated.</p>
+</section>
+
+<section class="content">
+    <div class="joel-photo">
+        <img src="~/images/joel.png" alt="Joel Hilton" />
+        <p class="photo-caption">The only photo of Joel I could find on the Internet.</p>
+    </div>
+
+    <article>
+        <p>
+            Welcome to the definitive archive of every film Joel Hilton has deemed
+            worthy of a spot on his shelf. Joel minored in Film Studies at BYU,
+            contracts as a movie reviewer for ClearPlay, and co-hosts the weekly
+            film-and-pop-culture podcast Baconsale. Translation: the man has
+            opinions, and this collection reflects them.
+        </p>
+        <p>
+            Browse around, get to know Joel, or head to the
+            <a asp-controller="Movies" asp-action="Add">Add Movie</a> page to
+            submit a new film for his consideration.
+        </p>
+    </article>
+</section>
